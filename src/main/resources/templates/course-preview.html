@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Course Preview - AcademicPulse')}"></head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div th:replace="~{layout :: sidebar}"></div>
+            
+            <div class="col-md-9 col-lg-10 ms-auto main-content">
+                <header class="d-flex justify-content-between align-items-center mb-5">
+                    <div>
+                        <h2 class="fw-bold">Upcoming Course Preview</h2>
+                        <p class="text-secondary m-0">Input the courses you are about to take next semester to receive proactive AI advice.</p>
+                    </div>
+                </header>
+
+                <div class="row mb-5">
+                    <div class="col-md-12">
+                        <div class="glass-card">
+                            <h5 class="mb-4">Enter Upcoming Courses</h5>
+                            <form th:action="@{/preview/analyze}" method="post">
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-borderless align-middle" id="previewTable">
+                                        <thead>
+                                            <tr class="text-secondary">
+                                                <th>Course Name</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="i : ${#numbers.sequence(1, 4)}">
+                                                <td><input type="text" name="courseName" class="form-control bg-dark text-light border-secondary" placeholder="e.g. Advanced Calculus"></td>
+                                                <td><button type="button" class="btn btn-sm btn-outline-danger remove-row"><i class="bi bi-trash"></i></button></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <button type="button" class="btn btn-outline-info" id="addRowBtn">+ Add Another Course</button>
+                                    <button type="submit" class="btn btn-primary px-5 fw-bold" style="background: linear-gradient(45deg, #38bdf8, #818cf8); border: none;">Generate Advice</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Advice Results -->
+                <div class="row" th:if="${adviceMap != null}">
+                    <div class="col-12">
+                        <div class="glass-card border-success border">
+                            <h5 class="mb-4 text-success"><i class="bi bi-robot me-2"></i> AcademicPulse AI Advice</h5>
+                            
+                            <div class="row g-4">
+                                <div class="col-md-6" th:each="entry : ${adviceMap}">
+                                    <div class="p-3 rounded bg-dark border border-secondary h-100">
+                                        <h6 class="text-accent fw-bold mb-3" th:text="${entry.key}"></h6>
+                                        <p class="text-light m-0" style="font-size: 0.95rem; line-height: 1.6;" th:text="${entry.value}"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('addRowBtn').addEventListener('click', function() {
+            const tbody = document.querySelector('#previewTable tbody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="text" name="courseName" class="form-control bg-dark text-light border-secondary" placeholder="e.g. New Course"></td>
+                <td><button type="button" class="btn btn-sm btn-outline-danger remove-row"><i class="bi bi-trash"></i></button></td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        document.getElementById('previewTable').addEventListener('click', function(e) {
+            if(e.target.closest('.remove-row')) {
+                e.target.closest('tr').remove();
+            }
+        });
+    </script>
+</body>
+</html>

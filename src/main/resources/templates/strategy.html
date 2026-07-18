@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Strategy Plan - AcademicPulse')}"></head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div th:replace="~{layout :: sidebar}"></div>
+            
+            <div class="col-md-9 col-lg-10 ms-auto main-content">
+                <header class="mb-5">
+                    <h2 class="fw-bold">Personalized Strategy Plan</h2>
+                    <p class="text-secondary">AI-generated academic advice based on your historical performance.</p>
+                </header>
+
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h4 class="mb-4 text-accent"><i class="bi bi-robot me-2"></i> Your Intelligent Academic Profile</h4>
+                            
+                            <div class="p-4 bg-dark border border-secondary rounded text-light" style="font-size: 1.1rem; line-height: 1.8;">
+                                <div th:utext="${strategyPlan}"></div>
+                            </div>
+                            
+                            <div class="mt-4 alert alert-warning bg-transparent border-warning text-warning">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> Remember: This strategy is automatically generated based on the courses you have logged. Ensure your course entries are accurate to receive the best advice.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

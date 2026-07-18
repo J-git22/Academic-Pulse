@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Analytics - AcademicPulse')}"></head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div th:replace="~{layout :: sidebar}"></div>
+            
+            <div class="col-md-9 col-lg-10 ms-auto main-content">
+                <header class="mb-5">
+                    <h2 class="fw-bold">Performance Analytics</h2>
+                    <p class="text-secondary">Analyze your academic progress across all semesters.</p>
+                </header>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="glass-card text-center h-100 d-flex flex-column justify-content-center">
+                            <p class="text-secondary mb-2">CUMULATIVE WEIGHTED AVERAGE (CWA)</p>
+                            <h1 class="text-accent fw-bold m-0" style="font-size: 3.5rem;" th:text="${currentCwa}"></h1>
+                            <p class="mt-3 mb-0 text-light fw-bold" th:text="${status}"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <div class="glass-card">
+                            <h5 class="mb-4">Semester-by-Semester Breakdown</h5>
+                            <div th:if="${#lists.isEmpty(profile.semesters)}" class="text-center text-secondary py-4">
+                                No data available. Log a semester to see analytics.
+                            </div>
+                            <div class="table-responsive" th:unless="${#lists.isEmpty(profile.semesters)}">
+                                <table class="table table-dark table-hover bg-transparent">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-secondary border-secondary">Academic Year</th>
+                                            <th class="text-secondary border-secondary">Level</th>
+                                            <th class="text-secondary border-secondary">Semester</th>
+                                            <th class="text-secondary border-secondary text-center">Courses Taken</th>
+                                            <th class="text-secondary border-secondary text-center">Semester WA</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="sem : ${profile.semesters}">
+                                            <td class="border-secondary" th:text="${sem.academicYear}"></td>
+                                            <td class="border-secondary" th:text="${sem.level}"></td>
+                                            <td class="border-secondary" th:text="'Semester ' + ${sem.semesterNumber}"></td>
+                                            <td class="border-secondary text-center" th:text="${sem.courseResults.size()}"></td>
+                                            <td class="border-secondary text-center fw-bold text-accent" th:text="${performanceService.calculateSwa(sem)}"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h5 class="mb-4">Academic Strengths (Top Courses)</h5>
+                            <div class="alert alert-info bg-transparent border-info text-info">
+                                <i class="bi bi-info-circle me-2"></i> This section analyzes your highest performing courses to recommend future electives.
+                            </div>
+                            <!-- Future iteration can loop over highest grades -->
+                            <p class="text-secondary">AI Strength Analysis will appear here after more semesters are logged.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

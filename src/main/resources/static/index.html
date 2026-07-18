@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademicPulse | KNUST Performance System</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Personal Academic Intelligence System for KNUST students">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AcademicPulse</h1>
+            <p class="subtitle">Your Personal KNUST Academic Intelligence System</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>Your Overview</h2>
+                <div id="studentInfo">Loading...</div>
+                <div class="stat-value" id="cwaValue">--.--</div>
+                <p>Current Cumulative Weighted Average (CWA)</p>
+                
+                <div id="semesterList">
+                    <!-- Dynamic semesters -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Log Semester Result</h2>
+                <form id="resultForm">
+                    <div class="form-row">
+                        <input type="text" id="level" placeholder="Level (e.g. Level 100)" required>
+                        <input type="text" id="semester" placeholder="Semester (e.g. Semester 1)" required>
+                    </div>
+                    
+                    <h3 class="section-title">Add Courses</h3>
+                    <div class="course-inputs">
+                        <input type="text" id="code" placeholder="Course Code">
+                        <input type="text" id="name" placeholder="Course Name">
+                        <input type="number" id="credits" placeholder="Credits" min="1" max="4">
+                        <input type="number" id="mark" placeholder="Mark" min="0" max="100" step="0.1">
+                        <button type="button" id="addCourseBtn" class="secondary-btn">Next Course</button>
+                    </div>
+
+                    <div class="staged-courses-container" style="display: none;" id="stagingContainer">
+                        <table class="staged-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Credits</th>
+                                    <th>Mark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stagedCoursesBody">
+                                <!-- Dynamic courses go here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button type="submit" id="submitSemesterBtn" style="display: none;">Submit Entire Semester</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
